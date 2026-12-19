@@ -14,11 +14,14 @@ permissions:
 
 jobs:
   docs-sentinel:
-    uses: slingshot/docs-sentinel/.github/workflows/audit.yml@v1
+    uses: slingshot/docs-sentinel/.github/workflows/audit.yml@v2
     secrets:
-      MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+      MODEL_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
       SYNC_PR_TOKEN: ${{ secrets.SYNC_PR_TOKEN }}
     with:
+      # Model calls go through the Vercel AI Gateway; the default model is DeepSeek V4.1
+      # Flash 1214 at high effort, so model and effort stay unset.
+      provider: vercel
       allowlist-regex: '^(README\.md|AGENTS\.md|CLAUDE\.md|TESTING\.md|public/llms\.txt|\.claude/skills/.*\.md)$'
       # Beyond the CHANGELOG default: dated specs/plans, the frozen v0.24 migration
       # guide, and changesets are point-in-time records — never auto-edit them.
